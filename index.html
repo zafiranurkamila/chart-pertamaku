@@ -140,6 +140,31 @@
 
     .kartu .ket { margin: 0 0 16px; font-size: 14.5px; line-height: 1.65; color: var(--lembut); }
 
+    .rincian {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 0;
+      font-size: 13.5px;
+    }
+    .rincian li {
+      display: grid;
+      grid-template-columns: 11px 1fr auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-top: 1px solid #EDF1FA;
+    }
+    .rincian li:first-child { border-top: none; }
+    .rincian .bintik { width: 11px; height: 11px; border-radius: 50%; }
+    .rincian .nama { font-weight: 700; color: var(--nila); }
+    .rincian .persen { font-weight: 800; color: var(--nila); min-width: 62px; text-align: right; }
+    .rincian .jumlah { font-weight: 600; color: var(--lembut); min-width: 124px; text-align: right; }
+
+    @media (max-width: 420px) {
+      .rincian li { grid-template-columns: 11px 1fr auto; }
+      .rincian .jumlah { grid-column: 2 / span 2; text-align: left; min-width: 0; font-size: 12.5px; }
+    }
+
     .catatan p { margin: 0 0 13px; font-size: 15px; line-height: 1.8; color: #45507F; }
     .catatan p:last-child { margin: 0; }
     .catatan b { color: var(--nila); background: #FFF6DC; padding: 2px 6px; border-radius: 7px; }
@@ -281,6 +306,24 @@
       <p class="ket">Pie chart, sumbangan tiap sektor terhadap PDB Indonesia 2024.
          Total PDB tahun itu 1.396,3 miliar US$.</p>
       <canvas id="pieChart"></canvas>
+      <ul class="rincian">
+        <li><span class="bintik" style="background:#FF7A8A"></span>
+            <span class="nama">Jasa</span>
+            <span class="persen">43,77%</span>
+            <span class="jumlah">611,2 miliar US$</span></li>
+        <li><span class="bintik" style="background:#FFC65C"></span>
+            <span class="nama">Industri</span>
+            <span class="persen">39,32%</span>
+            <span class="jumlah">549,0 miliar US$</span></li>
+        <li><span class="bintik" style="background:#2BC48A"></span>
+            <span class="nama">Pertanian</span>
+            <span class="persen">12,61%</span>
+            <span class="jumlah">176,1 miliar US$</span></li>
+        <li><span class="bintik" style="background:#9B8CFF"></span>
+            <span class="nama">Pajak dikurangi subsidi</span>
+            <span class="persen">4,30%</span>
+            <span class="jumlah">60,0 miliar US$</span></li>
+      </ul>
     </div>
 
     <div class="kartu catatan">
@@ -488,10 +531,21 @@
         } else {
           // potongan tipis, tulisannya ditaruh di luar supaya tidak berdesakan
           const a = (potong.startAngle + potong.endAngle) / 2;
-          const j = potong.outerRadius + 16;
-          k.font = "800 11px 'Nunito', sans-serif";
+          const r = potong.outerRadius;
+          const xt = potong.x + Math.cos(a) * (r + 20);
+          const yt = potong.y + Math.sin(a) * (r + 20);
+          // garis penghubung tipis dari tepi potongan ke tulisannya
+          k.strokeStyle = '#C9D3E8';
+          k.lineWidth = 1.5;
+          k.beginPath();
+          k.moveTo(potong.x + Math.cos(a) * (r + 2), potong.y + Math.sin(a) * (r + 2));
+          k.lineTo(potong.x + Math.cos(a) * (r + 14), potong.y + Math.sin(a) * (r + 14));
+          k.stroke();
+          k.font = "800 11.5px 'Nunito', sans-serif";
           k.fillStyle = '#2F3C7E';
-          k.fillText(teks, potong.x + Math.cos(a) * j, potong.y + Math.sin(a) * j);
+          k.textAlign = Math.cos(a) >= 0 ? 'left' : 'right';
+          k.fillText(teks, xt, yt);
+          k.textAlign = 'center';
         }
       });
       k.restore();
@@ -513,23 +567,11 @@
     },
     options: {
       responsive: true,
+      layout: { padding: { top: 6, bottom: 6, left: 34, right: 34 } },
       plugins: {
         title: { display: true, text: 'Sumbangan Sektor terhadap PDB Indonesia, 2024',
                  color: '#2F3C7E', font: { size: 14, weight: '800' }, padding: { bottom: 14 } },
-        legend: {
-          position: 'bottom',
-          labels: {
-            boxWidth: 10, padding: 12, usePointStyle: true, pointStyle: 'circle',
-            generateLabels: c => c.data.labels.map((t, i) => ({
-              text: t + '  ' + c.data.datasets[0].data[i].toFixed(2).replace('.', ',') +
-                    '%  (' + miliar(c.data.datasets[0].data[i]) + ' miliar US$)',
-              fillStyle: c.data.datasets[0].backgroundColor[i],
-              strokeStyle: c.data.datasets[0].backgroundColor[i],
-              pointStyle: 'circle',
-              index: i
-            }))
-          }
-        },
+        legend: { display: false },
         tooltip: {
           callbacks: {
             label: k => k.parsed.toFixed(2).replace('.', ',') + ' persen, setara ' +
