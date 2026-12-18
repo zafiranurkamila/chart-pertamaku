@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Catatan Anak Kos Bandung</title>
+  <title>Ekonomi Indonesia dalam Tiga Chart</title>
 
   <!-- huruf bulat supaya terasa ramah -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
       padding: 0 18px 60px;
       color: var(--nila);
       font-family: 'Nunito', 'Segoe UI', sans-serif;
-      /* langit pastel dengan garis tegak samar, seperti kertas jurnal */
+      /* langit pastel dengan garis tegak samar */
       background:
         repeating-linear-gradient(90deg,
           rgba(255,255,255,0.55) 0 2px, transparent 2px 46px),
@@ -42,7 +42,7 @@
     .bungkus { max-width: 1040px; margin: 0 auto; }
 
     /* ---------- kepala ---------- */
-    header { text-align: center; padding: 54px 10px 36px; }
+    header { text-align: center; padding: 54px 10px 34px; }
 
     .lencana {
       display: inline-block;
@@ -64,7 +64,7 @@
       letter-spacing: -0.5px;
     }
 
-    header p {
+    header p.lede {
       margin: 0 auto;
       max-width: 58ch;
       font-size: 16.5px;
@@ -72,12 +72,30 @@
       color: var(--lembut);
     }
 
+    /* ---------- sumber data, diletakkan di bagian atas ---------- */
+    .sumber {
+      max-width: 72ch;
+      margin: 22px auto 0;
+      background: var(--putih);
+      border-radius: 18px;
+      box-shadow: var(--bayang);
+      border-left: 5px solid var(--biru);
+      padding: 16px 20px;
+      text-align: left;
+      font-size: 13.5px;
+      line-height: 1.75;
+      font-weight: 600;
+      color: var(--lembut);
+    }
+    .sumber b { color: var(--nila); font-weight: 800; }
+    .sumber a { color: var(--biru); word-break: break-all; }
+
     /* ---------- tiga angka ---------- */
     .angka {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
-      margin-bottom: 26px;
+      margin: 30px 0 26px;
     }
 
     .angka div {
@@ -136,9 +154,10 @@
     /* supaya tetap rapi saat dibuka dari smartphone */
     @media (max-width: 760px) {
       body    { padding: 0 13px 40px; }
-      header  { padding: 34px 4px 26px; }
-      h1      { font-size: 28px; }
-      header p { font-size: 15px; }
+      header  { padding: 34px 4px 24px; }
+      h1      { font-size: 27px; }
+      header p.lede { font-size: 15px; }
+      .sumber { font-size: 13px; padding: 14px 16px; }
       .grid   { grid-template-columns: 1fr; gap: 16px; }
       .angka  { grid-template-columns: 1fr; gap: 13px; }
       .kartu  { padding: 20px 18px 18px; border-radius: 22px; }
@@ -152,74 +171,88 @@
 <div class="bungkus">
 
   <header>
-    <span class="lencana">Praktikum Web Visualization &middot; Lab 1</span>
-    <h1>Catatan Anak Kos Bandung</h1>
-    <p>
-      Rekap keuangan saya sendiri selama satu semester. Awalnya dicatat di buku
-      tulis tiap akhir pekan, sekarang dipindahkan ke tiga chart supaya kelihatan
-      ke mana saja uangnya pergi.
+    <span class="lencana">Praktikum Web Visualization, Lab 1</span>
+    <h1>Ekonomi Indonesia dalam Tiga Chart</h1>
+    <p class="lede">
+      Tiga angka yang sering disebut di berita tapi jarang dilihat bentuknya:
+      posisi pendapatan Indonesia di antara tetangga ASEAN, naik turunnya
+      inflasi sepuluh tahun terakhir, dan dari sektor mana ekonominya datang.
     </p>
+
+    <div class="sumber">
+      <b>Sumber data:</b> World Bank Open Data, diambil lewat World Bank Indicators API
+      pada 18 Desember 2026 dari
+      <a href="https://api.worldbank.org/v2/country/IDN/indicator/NY.GDP.PCAP.CD?format=json"
+         target="_blank" rel="noopener">api.worldbank.org/v2</a>.
+      Seluruh angka pada halaman ini diambil apa adanya dari API tersebut.
+      <br><br>
+      <b>Indikator yang dipakai.</b>
+      PDB per kapita 2024 memakai kode <b>NY.GDP.PCAP.CD</b>.
+      Inflasi tahun 2015 sampai 2024 memakai kode <b>FP.CPI.TOTL.ZG</b>.
+      Struktur PDB 2024 memakai kode <b>NV.AGR.TOTL.ZS</b>, <b>NV.IND.TOTL.ZS</b>,
+      dan <b>NV.SRV.TOTL.ZS</b>.
+    </div>
   </header>
 
   <div class="angka">
     <div>
-      <b>Rp 2,31 jt</b>
-      <span>Rata-rata pengeluaran tiap bulan</span>
+      <b>US$ 4.925</b>
+      <span>PDB per kapita Indonesia tahun 2024</span>
     </div>
     <div>
-      <b>31 persen</b>
-      <span>Habis untuk makan</span>
+      <b>2,18 persen</b>
+      <span>Inflasi 2024, terendah ketiga dalam sepuluh tahun</span>
     </div>
     <div>
-      <b>Minggu ke-9</b>
-      <span>Saldo paling tipis, Rp 85 ribu</span>
+      <b>43,8 persen</b>
+      <span>Sumbangan sektor jasa terhadap PDB</span>
     </div>
   </div>
 
   <div class="grid">
 
     <div class="kartu">
-      <div class="kepala"><span class="titik d1"></span><h3>Pengeluaran per Kategori</h3></div>
-      <p class="ket">Bar chart, uang keluar dipecah per kategori selama satu semester.</p>
+      <div class="kepala"><span class="titik d1"></span><h3>Indonesia di Antara Tetangga</h3></div>
+      <p class="ket">Bar chart, PDB per kapita enam negara Asia Tenggara pada 2024.</p>
       <canvas id="barChart"></canvas>
     </div>
 
     <div class="kartu">
-      <div class="kepala"><span class="titik d2"></span><h3>Sisa Saldo Tiap Minggu</h3></div>
-      <p class="ket">Line chart, isi dompet di tiap akhir minggu, dua belas minggu.</p>
+      <div class="kepala"><span class="titik d2"></span><h3>Inflasi Sepuluh Tahun</h3></div>
+      <p class="ket">Line chart, laju inflasi tahunan Indonesia dari 2015 sampai 2024.</p>
       <canvas id="lineChart"></canvas>
     </div>
 
     <div class="kartu">
-      <div class="kepala"><span class="titik d3"></span><h3>Asal Pemasukan</h3></div>
-      <p class="ket">Pie chart, dari mana saja uangnya datang semester ini.</p>
+      <div class="kepala"><span class="titik d3"></span><h3>Dari Sektor Mana PDB Datang</h3></div>
+      <p class="ket">Pie chart, sumbangan tiap sektor terhadap PDB Indonesia 2024.</p>
       <canvas id="pieChart"></canvas>
     </div>
 
     <div class="kartu catatan">
       <div class="kepala"><span class="titik d4"></span><h3>Yang Saya Baca dari Data Ini</h3></div>
       <p>
-        Uang kos paling besar, tapi angkanya tetap dan tidak bisa diapa-apakan.
-        Yang ternyata bisa ditekan justru jajan, <b>Rp 1,62 juta</b> dalam satu
-        semester, hampir setara biaya kos satu bulan penuh.
+        Indonesia dan Vietnam ternyata hampir sejajar, <b>US$ 4.925</b> berbanding
+        <b>US$ 4.717</b>, selisihnya tipis sekali. Yang jauh justru Singapura,
+        US$ 94.897, atau sekitar <b>19 kali</b> lipat Indonesia.
       </p>
       <p>
-        Saldo paling tipis jatuh di <b>minggu ke-9</b>, tepat sebelum kiriman
-        bulanan masuk dan berbarengan dengan minggu ujian tengah semester
-        ketika saya paling sering jajan di luar.
+        Inflasi paling rendah malah terjadi pada 2021, hanya 1,56 persen, ketika
+        permintaan sedang lesu karena pandemi. Setahun berikutnya melonjak ke
+        4,21 persen, lalu turun lagi ke <b>2,18 persen</b> pada 2024.
       </p>
       <p>
-        Garis saldonya bergerigi karena uang masuk sebulan sekali sementara uang
-        keluar terjadi tiap hari. Semester depan saya mau coba memecah jatah
-        mingguan supaya grafiknya lebih landai.
+        Pertanian tinggal 12,6 persen dari PDB, kalah jauh dari jasa dan
+        industri. Dugaan awal saya pertanian masih mendominasi, dan data ini
+        menunjukkan saya keliru.
       </p>
     </div>
 
   </div>
 
   <footer>
-    <span>Data catatan pribadi, Juli sampai Desember 2026</span>
-    <span>Zafira Nur Kamila &middot; 103012330195</span>
+    <span>Data World Bank Open Data, tahun 2024 dan seri 2015 sampai 2024</span>
+    <span>Zafira Nur Kamila, 103012330195</span>
   </footer>
 
 </div>
@@ -235,43 +268,82 @@
   const HIJAU  = '#2BC48A';
   const KUNING = '#FFC65C';
   const UNGU   = '#9B8CFF';
-  const BIRU   = '#3B82F6';
   const KISI   = '#EDF1FA';
 
-  // ---- Tugas 1: data diganti dengan data sendiri ----
-  const kategori = ['Kos', 'Makan', 'Jajan', 'Transport', 'Kuota', 'Kuliah'];
-  const keluar   = [4800, 4260, 1620, 980, 540, 720];   // ribu rupiah, satu semester
+  // ---- Tugas 1: data contoh pada modul diganti dengan data nyata ----
+  // Semua angka di bawah ini hasil pengambilan dari World Bank Indicators API.
 
-  const minggu   = ['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11','M12'];
-  const saldo    = [1850, 1240, 760, 390, 1620, 1130, 680, 295, 85, 1480, 920, 610];
+  // NY.GDP.PCAP.CD, GDP per capita (current US$), tahun 2024
+  const negara    = ['Singapura', 'Malaysia', 'Thailand', 'Indonesia', 'Vietnam', 'Filipina'];
+  const pdbKapita = [94896.56, 11880.07, 7386.64, 4925.44, 4716.66, 3985.29];
+
+  // FP.CPI.TOTL.ZG, Inflation consumer prices (annual %), 2015 sampai 2024
+  const tahun   = ['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
+  const inflasi = [6.36, 3.53, 3.81, 3.20, 3.03, 1.92, 1.56, 4.21, 3.67, 2.18];
+
+  // NV.AGR.TOTL.ZS, NV.IND.TOTL.ZS, NV.SRV.TOTL.ZS, persen dari PDB, tahun 2024.
+  // Sisa 4,30 persen adalah pajak dikurangi subsidi atas produk.
+  const sektor      = ['Jasa', 'Industri', 'Pertanian', 'Pajak dikurangi subsidi'];
+  const porsiSektor = [43.77, 39.32, 12.61, 4.30];
 
   // ---- 1. BAR CHART ----
+  // Batang dibuat mendatar karena Singapura jauh lebih tinggi daripada yang lain,
+  // sehingga batang negara lain tetap terbaca. Nilainya ditulis di ujung batang.
+  const tulisNilai = {
+    id: 'tulisNilai',
+    afterDatasetsDraw(c) {
+      const k = c.ctx;
+      k.save();
+      k.font = "700 11px 'Nunito', sans-serif";
+      k.fillStyle = '#2F3C7E';
+      k.textBaseline = 'middle';
+      c.getDatasetMeta(0).data.forEach((batang, i) => {
+        const nilai = c.data.datasets[0].data[i];
+        const teks = nilai.toLocaleString('id-ID', { maximumFractionDigits: 0 });
+        k.textAlign = 'left';
+        k.fillText(teks, batang.x + 8, batang.y);
+      });
+      k.restore();
+    }
+  };
+
   new Chart(document.getElementById('barChart'), {
     type: 'bar',
+    plugins: [tulisNilai],
     data: {
-      labels: kategori,
+      labels: negara,
       datasets: [{
-        label: 'Pengeluaran (ribu rupiah)',
-        data: keluar,
-        // Tugas 2: warna diganti, kategori terbesar dibedakan
-        backgroundColor: kategori.map((k, i) => i === 0 ? MERAH : '#FFC9D1'),
-        borderRadius: 12,
+        label: 'PDB per kapita (US$)',
+        data: pdbKapita,
+        // Tugas 2: warna diganti, Indonesia dibedakan supaya langsung terlihat
+        backgroundColor: negara.map(n => n === 'Indonesia' ? MERAH : '#FFC9D1'),
+        borderRadius: 10,
         borderSkipped: false,
-        barPercentage: 0.68
+        barPercentage: 0.74
       }]
     },
     options: {
+      indexAxis: 'y',
       responsive: true,
+      layout: { padding: { right: 56 } },
       // Tugas 3: judul chart ditambahkan
       plugins: {
-        title: { display: true, text: 'Pengeluaran per Kategori, Satu Semester',
+        title: { display: true, text: 'PDB per Kapita Asia Tenggara, 2024 (US$)',
                  color: '#2F3C7E', font: { size: 14, weight: '800' }, padding: { bottom: 14 } },
-        legend: { display: false }
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: k => 'US$ ' + k.parsed.x.toLocaleString('id-ID',
+                        { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          }
+        }
       },
       scales: {
-        y: { beginAtZero: true, border: { display: false },
-             grid: { color: KISI }, title: { display: true, text: 'Ribu rupiah' } },
-        x: { border: { display: false }, grid: { display: false } }
+        x: { beginAtZero: true, border: { display: false },
+             grid: { color: KISI },
+             title: { display: true, text: 'US$ per orang per tahun' },
+             ticks: { callback: v => v.toLocaleString('id-ID') } },
+        y: { border: { display: false }, grid: { display: false } }
       }
     }
   });
@@ -280,10 +352,10 @@
   new Chart(document.getElementById('lineChart'), {
     type: 'line',
     data: {
-      labels: minggu,
+      labels: tahun,
       datasets: [{
-        label: 'Sisa saldo (ribu rupiah)',
-        data: saldo,
+        label: 'Inflasi tahunan (persen)',
+        data: inflasi,
         borderColor: HIJAU,
         borderWidth: 3,
         backgroundColor: 'rgba(43, 196, 138, 0.14)',
@@ -292,20 +364,21 @@
         pointBorderWidth: 2.5,
         pointRadius: 4,
         pointHoverRadius: 6,
-        tension: 0.4,
+        tension: 0.35,
         fill: true
       }]
     },
     options: {
       responsive: true,
       plugins: {
-        title: { display: true, text: 'Sisa Saldo Tiap Akhir Minggu',
+        title: { display: true, text: 'Inflasi Tahunan Indonesia, 2015 sampai 2024',
                  color: '#2F3C7E', font: { size: 14, weight: '800' }, padding: { bottom: 14 } },
-        legend: { display: false }
+        legend: { display: false },
+        tooltip: { callbacks: { label: k => k.parsed.y.toFixed(2).replace('.', ',') + ' persen' } }
       },
       scales: {
         y: { beginAtZero: true, border: { display: false },
-             grid: { color: KISI }, title: { display: true, text: 'Ribu rupiah' } },
+             grid: { color: KISI }, title: { display: true, text: 'Persen per tahun' } },
         x: { border: { display: false }, grid: { display: false } }
       }
     }
@@ -315,9 +388,9 @@
   new Chart(document.getElementById('pieChart'), {
     type: 'pie',
     data: {
-      labels: ['Kiriman orang tua', 'Beasiswa', 'Hasil freelance', 'Tabungan lama'],
+      labels: sektor,
       datasets: [{
-        data: [58, 22, 14, 6],
+        data: porsiSektor,
         backgroundColor: [MERAH, KUNING, HIJAU, UNGU],
         borderColor: '#FFFFFF',
         borderWidth: 4,
@@ -327,10 +400,11 @@
     options: {
       responsive: true,
       plugins: {
-        title: { display: true, text: 'Asal Pemasukan (persen)',
+        title: { display: true, text: 'Sumbangan Sektor terhadap PDB Indonesia, 2024',
                  color: '#2F3C7E', font: { size: 14, weight: '800' }, padding: { bottom: 14 } },
         legend: { position: 'bottom',
-                  labels: { boxWidth: 10, padding: 16, usePointStyle: true, pointStyle: 'circle' } }
+                  labels: { boxWidth: 10, padding: 14, usePointStyle: true, pointStyle: 'circle' } },
+        tooltip: { callbacks: { label: k => k.label + ': ' + k.parsed.toFixed(2).replace('.', ',') + ' persen' } }
       }
     }
   });

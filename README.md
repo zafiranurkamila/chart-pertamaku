@@ -1,32 +1,46 @@
-# Catatan Anak Kos Bandung
+# Ekonomi Indonesia dalam Tiga Chart
 
-Tugas Praktikum Web Visualization, dashboard tiga chart dengan Chart.js
-yang dimuat dari CDN lalu di-deploy ke Vercel. Datanya rekap keuangan
-pribadi selama satu semester, Juli sampai Desember 2026.
+Tugas Praktikum Web Visualization. Dashboard satu halaman berisi tiga chart
+Chart.js yang dimuat dari CDN, lalu di-deploy ke Vercel.
 
 **Demo:** https://chart-pertamaku.vercel.app *(diisi setelah deploy)*
 
 ## Isi Dashboard
-- Bar chart, pengeluaran per kategori selama satu semester
-- Line chart, sisa saldo tiap akhir minggu selama dua belas minggu
-- Pie chart, asal pemasukan dalam persen
+- Bar chart mendatar, PDB per kapita enam negara Asia Tenggara tahun 2024
+- Line chart, laju inflasi tahunan Indonesia dari 2015 sampai 2024
+- Pie chart, sumbangan tiap sektor terhadap PDB Indonesia tahun 2024
+
+## Sumber Data
+World Bank Open Data, diambil lewat World Bank Indicators API pada
+18 Desember 2026. Gratis, terbuka, tanpa registrasi.
+
+- Alamat API: https://api.worldbank.org/v2
+- PDB per kapita 2024, kode indikator `NY.GDP.PCAP.CD`
+- Inflasi 2015 sampai 2024, kode indikator `FP.CPI.TOTL.ZG`
+- Struktur PDB 2024, kode indikator `NV.AGR.TOTL.ZS`, `NV.IND.TOTL.ZS`,
+  dan `NV.SRV.TOTL.ZS`
+
+Seluruh angka pada halaman diambil apa adanya dari API tersebut, tanpa diubah.
+Sisa 4,30 persen pada pie chart adalah pajak dikurangi subsidi atas produk.
 
 ## Yang Dikerjakan pada Tugas Lab 1
-1. Data contoh pada modul diganti seluruhnya dengan catatan keuangan sendiri
-2. Warna chart diganti ke palet bata, hijau, dan kuning, bukan biru bawaan modul
+1. Data contoh pada modul diganti seluruhnya dengan data nyata World Bank
+2. Warna chart diganti ke palet pastel, dan batang Indonesia dibedakan
+   supaya langsung terlihat posisinya
 3. Judul ditambahkan pada ketiga chart lewat `options.plugins.title`
 
-Tampilannya juga dibuat berbeda dari contoh modul: latar krem, huruf serif,
-kartu bergaris tipis tanpa bayangan, dan tiga angka ringkasan di atas chart.
+Tambahan di luar tugas wajib: bar chart dibuat mendatar dengan nilai tertulis
+di ujung batang, karena PDB per kapita Singapura jauh lebih tinggi sehingga
+batang negara lain jadi sulit dibaca kalau memakai batang tegak.
 
 ## Cara Menjalankan di Lokal
-Buka `index.html` langsung di browser, atau klik kanan di VS Code
-lalu pilih Open with Live Server.
+Buka `index.html` langsung di browser, atau klik kanan di VS Code lalu pilih
+Open with Live Server.
 
 ## Catatan Keamanan
-Berkas `.env` berisi contoh kunci untuk latihan dan sudah didaftarkan
-di `.gitignore`, jadi tidak pernah ikut ter-push ke GitHub. Yang ikut
-ke GitHub hanya `.env.example` yang nilainya kosong.
+Berkas `.env` berisi contoh nilai untuk latihan dan sudah didaftarkan di
+`.gitignore`, jadi tidak pernah ikut ter-push ke GitHub. Yang ikut ke GitHub
+hanya `.env.example` yang nilainya kosong.
 
 ## Teknologi
 Chart.js, HTML, CSS, JavaScript, Vercel
