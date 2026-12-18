@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Chart Pertamaku</title>
+  <style>
+    body { font-family: sans-serif; background: #F0F9FF; padding: 20px; }
+    h1   { color: #1E3A5F; text-align: center; }
+    p.sub { text-align: center; color: #5B7A99; margin-top: -8px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+    .card { background: white; border-radius: 12px; padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    footer { text-align: center; color: #5B7A99; font-size: 14px; margin-top: 28px; }
+
+    /* supaya rapi saat dibuka dari smartphone */
+    @media (max-width: 700px) {
+      body  { padding: 12px; }
+      h1    { font-size: 22px; }
+      .grid { grid-template-columns: 1fr; gap: 14px; }
+    }
+  </style>
+  <!-- Chart.js dari CDN, tidak perlu install apa pun -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>Dashboard Kedai Kopi Senja</h1>
+  <p class="sub">Laporan penjualan semester ganjil 2026</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Penjualan Bulanan (Bar)</h3>
+      <canvas id="barChart"></canvas>
+    </div>
+    <div class="card">
+      <h3>Tren Pengunjung (Line)</h3>
+      <canvas id="lineChart"></canvas>
+    </div>
+    <div class="card">
+      <h3>Kategori Produk (Pie)</h3>
+      <canvas id="pieChart"></canvas>
+    </div>
+    <div class="card">
+      <h3>Catatan</h3>
+      <p style="color:#44617f; line-height:1.6">
+        Penjualan tertinggi jatuh pada bulan November, yaitu 310 juta,
+        bertepatan dengan musim ujian ketika pengunjung juga paling ramai.
+        Kopi menyumbang 42 persen dari seluruh penjualan.
+      </p>
+    </div>
+  </div>
+
+  <footer>Tugas Praktikum Web Visualization &middot; Zafira Nur Kamila (103012330195)</footer>
+
+  <script>
+    // Tugas 1: data diganti dengan data sendiri
+    const bulan      = ['Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const penjualan  = [165, 142, 198, 227, 310, 254];
+    const pengunjung = [980, 870, 1240, 1390, 1820, 1510];
+
+    // 1. BAR CHART
+    new Chart(document.getElementById('barChart'), {
+      type: 'bar',
+      data: {
+        labels: bulan,
+        datasets: [{
+          label: 'Penjualan (juta)',
+          data: penjualan,
+          // Tugas 2: warna diganti
+          backgroundColor: '#EF4444'
+        }]
+      },
+      options: {
+        responsive: true,
+        // Tugas 3: judul chart ditambahkan
+        plugins: {
+          title: { display: true, text: 'Penjualan per Bulan (Juta Rupiah)' }
+        }
+      }
+    });
+
+    // 2. LINE CHART
+    new Chart(document.getElementById('lineChart'), {
+      type: 'line',
+      data: {
+        labels: bulan,
+        datasets: [{
+          label: 'Pengunjung',
+          data: pengunjung,
+          borderColor: '#7C3AED',
+          backgroundColor: 'rgba(124, 58, 237, 0.15)',
+          tension: 0.4,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          title: { display: true, text: 'Jumlah Pengunjung per Bulan' }
+        }
+      }
+    });
+
+    // 3. PIE CHART
+    new Chart(document.getElementById('pieChart'), {
+      type: 'pie',
+      data: {
+        labels: ['Kopi', 'Non Kopi', 'Makanan', 'Merchandise'],
+        datasets: [{
+          data: [42, 26, 24, 8],
+          backgroundColor: ['#EF4444', '#F59E0B', '#14B8A6', '#7C3AED']
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          title: { display: true, text: 'Komposisi Penjualan per Kategori (%)' }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

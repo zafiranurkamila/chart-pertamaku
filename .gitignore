@@ -1,0 +1,6 @@
+# File rahasia, jangan pernah ikut ter-push ke GitHub
+.env
+
+# Berkas sistem
+Thumbs.db
+.DS_Store
