@@ -3,7 +3,7 @@
 Tugas Praktikum Web Visualization. Dashboard satu halaman berisi tiga chart
 Chart.js yang dimuat dari CDN, lalu di-deploy ke Vercel.
 
-**Demo:** https://chart-pertamaku.vercel.app *(diisi setelah deploy)*
+**Demo:** https://chart-pertamaku-beta.vercel.app
 
 ## Isi Dashboard
 - Bar chart mendatar, PDB per kapita enam negara Asia Tenggara tahun 2024
