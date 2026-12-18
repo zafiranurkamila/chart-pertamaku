@@ -84,23 +84,15 @@
       background: var(--putih);
       border-radius: 22px;
       box-shadow: var(--bayang);
-      padding: 22px 22px 20px;
-      text-align: center;
+      padding: 20px 22px;
+      border-left: 5px solid var(--biru);
     }
+    .angka div:nth-child(1) { border-left-color: var(--merah);  }
+    .angka div:nth-child(2) { border-left-color: var(--hijau);  }
+    .angka div:nth-child(3) { border-left-color: var(--ungu);   }
 
-    .bulat {
-      width: 42px; height: 42px;
-      border-radius: 50%;
-      margin: 0 auto 12px;
-      display: grid; place-items: center;
-      font-size: 19px;
-    }
-    .b1 { background: #FFEFF2; }
-    .b2 { background: #E6FAF2; }
-    .b3 { background: #EEEBFF; }
-
-    .angka b { display: block; font-size: 25px; font-weight: 800; margin-bottom: 4px; }
-    .angka span { font-size: 13.5px; color: var(--lembut); font-weight: 600; }
+    .angka b { display: block; font-size: 26px; font-weight: 800; margin-bottom: 5px; }
+    .angka span { font-size: 13.5px; color: var(--lembut); font-weight: 600; line-height: 1.5; }
 
     /* ---------- kartu chart ---------- */
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
@@ -171,17 +163,14 @@
 
   <div class="angka">
     <div>
-      <div class="bulat b1">&#128181;</div>
       <b>Rp 2,31 jt</b>
       <span>Rata-rata pengeluaran tiap bulan</span>
     </div>
     <div>
-      <div class="bulat b2">&#127858;</div>
       <b>31 persen</b>
       <span>Habis untuk makan</span>
     </div>
     <div>
-      <div class="bulat b3">&#128201;</div>
       <b>Minggu ke-9</b>
       <span>Saldo paling tipis, Rp 85 ribu</span>
     </div>
