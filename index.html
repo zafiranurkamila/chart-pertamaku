@@ -4,172 +4,211 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Catatan Anak Kos Bandung</title>
+
+  <!-- huruf bulat supaya terasa ramah -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --kertas: #F4F7F3;
-      --kotak:  #DCE6DD;
-      --putih:  #FFFFFF;
-      --tinta:  #263238;
-      --abu:    #6B7B80;
-      --tosca:  #1FA09A;
-      --koral:  #FF6B5B;
-      --kuning: #FFB443;
-      --nila:   #5C6BC0;
+      --langit:  #EDF3FF;
+      --putih:   #FFFFFF;
+      --nila:    #2F3C7E;
+      --lembut:  #6E7BA8;
+      --biru:    #3B82F6;
+      --hijau:   #2BC48A;
+      --kuning:  #FFC65C;
+      --merah:   #FF7A8A;
+      --ungu:    #9B8CFF;
+      --bayang:  0 10px 30px rgba(47, 60, 126, 0.08);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 28px 18px 48px;
-      color: var(--tinta);
-      font-family: 'Trebuchet MS', 'Segoe UI', Verdana, sans-serif;
-      /* latar kertas bergaris kotak seperti buku tulis */
-      background-color: var(--kertas);
-      background-image:
-        linear-gradient(var(--kotak) 1px, transparent 1px),
-        linear-gradient(90deg, var(--kotak) 1px, transparent 1px);
-      background-size: 26px 26px;
+      padding: 0 18px 60px;
+      color: var(--nila);
+      font-family: 'Nunito', 'Segoe UI', sans-serif;
+      /* langit pastel dengan garis tegak samar, seperti kertas jurnal */
+      background:
+        repeating-linear-gradient(90deg,
+          rgba(255,255,255,0.55) 0 2px, transparent 2px 46px),
+        linear-gradient(180deg, var(--langit) 0%, #F7FAFF 55%, #FFFFFF 100%);
+      background-attachment: fixed;
     }
 
-    .bungkus { max-width: 1060px; margin: 0 auto; }
+    .bungkus { max-width: 1040px; margin: 0 auto; }
 
     /* ---------- kepala ---------- */
-    .judul {
+    header { text-align: center; padding: 54px 10px 36px; }
+
+    .lencana {
+      display: inline-block;
       background: var(--putih);
-      border: 3px solid var(--tinta);
-      border-radius: 18px;
-      box-shadow: 6px 6px 0 var(--tinta);
-      padding: 22px 26px;
+      color: var(--biru);
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--bayang);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0 0 14px;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      margin: 0 auto;
+      max-width: 58ch;
+      font-size: 16.5px;
+      line-height: 1.7;
+      color: var(--lembut);
+    }
+
+    /* ---------- tiga angka ---------- */
+    .angka {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
       margin-bottom: 26px;
     }
 
-    .pita {
-      display: inline-block;
-      background: var(--kuning);
-      border: 2px solid var(--tinta);
-      border-radius: 999px;
-      padding: 4px 14px;
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 12px;
-    }
-
-    h1 { font-size: 32px; margin: 0 0 8px; line-height: 1.2; }
-
-    .judul p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--abu); max-width: 62ch; }
-
-    /* ---------- tiga angka ---------- */
-    .angka { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 26px; }
-
     .angka div {
       background: var(--putih);
-      border: 3px solid var(--tinta);
-      border-radius: 16px;
-      box-shadow: 5px 5px 0 var(--tinta);
-      padding: 16px 18px;
+      border-radius: 22px;
+      box-shadow: var(--bayang);
+      padding: 22px 22px 20px;
+      text-align: center;
     }
-    .angka b { display: block; font-size: 26px; line-height: 1.2; margin-bottom: 4px; }
-    .angka span { font-size: 13px; color: var(--abu); }
-    .angka div:nth-child(1) b { color: var(--koral);  }
-    .angka div:nth-child(2) b { color: var(--tosca);  }
-    .angka div:nth-child(3) b { color: var(--nila);   }
+
+    .bulat {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: grid; place-items: center;
+      font-size: 19px;
+    }
+    .b1 { background: #FFEFF2; }
+    .b2 { background: #E6FAF2; }
+    .b3 { background: #EEEBFF; }
+
+    .angka b { display: block; font-size: 25px; font-weight: 800; margin-bottom: 4px; }
+    .angka span { font-size: 13.5px; color: var(--lembut); font-weight: 600; }
 
     /* ---------- kartu chart ---------- */
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 
     .kartu {
       background: var(--putih);
-      border: 3px solid var(--tinta);
-      border-radius: 18px;
-      box-shadow: 6px 6px 0 var(--tinta);
-      padding: 0 20px 20px;
-      overflow: hidden;
+      border-radius: 26px;
+      box-shadow: var(--bayang);
+      padding: 26px 26px 22px;
     }
 
-    .tab {
-      margin: 0 -20px 16px;
-      padding: 10px 20px;
-      border-bottom: 3px solid var(--tinta);
-      font-size: 15px;
-      font-weight: bold;
-      color: var(--putih);
-    }
-    .t1 { background: var(--koral);  }
-    .t2 { background: var(--tosca);  }
-    .t3 { background: var(--kuning); color: var(--tinta); }
-    .t4 { background: var(--nila);   }
+    .kepala { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
 
-    .kartu .ket { margin: 0 0 14px; font-size: 14px; line-height: 1.6; color: var(--abu); }
+    .titik { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+    .d1 { background: var(--merah);  }
+    .d2 { background: var(--hijau);  }
+    .d3 { background: var(--kuning); }
+    .d4 { background: var(--ungu);   }
 
-    .catatan p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.75; }
+    .kartu h3 { font-size: 17px; font-weight: 800; margin: 0; }
+
+    .kartu .ket { margin: 0 0 16px; font-size: 14.5px; line-height: 1.65; color: var(--lembut); }
+
+    .catatan p { margin: 0 0 13px; font-size: 15px; line-height: 1.8; color: #45507F; }
     .catatan p:last-child { margin: 0; }
-    .catatan b { background: #FFF0A8; padding: 1px 4px; border-radius: 4px; }
+    .catatan b { color: var(--nila); background: #FFF6DC; padding: 2px 6px; border-radius: 7px; }
 
     /* ---------- kaki ---------- */
     footer {
-      margin-top: 26px;
-      background: var(--tinta);
-      color: var(--putih);
-      border-radius: 16px;
-      padding: 14px 20px;
-      font-size: 13px;
+      margin-top: 28px;
+      background: var(--putih);
+      border-radius: 22px;
+      box-shadow: var(--bayang);
+      padding: 18px 24px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--lembut);
       display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
 
     /* supaya tetap rapi saat dibuka dari smartphone */
     @media (max-width: 760px) {
-      body   { padding: 16px 12px 34px; background-size: 20px 20px; }
-      h1     { font-size: 24px; }
-      .grid  { grid-template-columns: 1fr; gap: 16px; }
-      .angka { grid-template-columns: 1fr; gap: 12px; }
-      .judul, .kartu, .angka div { box-shadow: 4px 4px 0 var(--tinta); }
+      body    { padding: 0 13px 40px; }
+      header  { padding: 34px 4px 26px; }
+      h1      { font-size: 28px; }
+      header p { font-size: 15px; }
+      .grid   { grid-template-columns: 1fr; gap: 16px; }
+      .angka  { grid-template-columns: 1fr; gap: 13px; }
+      .kartu  { padding: 20px 18px 18px; border-radius: 22px; }
     }
   </style>
+
   <!-- Chart.js dari CDN, tidak perlu install apa pun -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 <div class="bungkus">
 
-  <div class="judul">
-    <span class="pita">Praktikum Web Visualization &middot; Lab 1</span>
+  <header>
+    <span class="lencana">Praktikum Web Visualization &middot; Lab 1</span>
     <h1>Catatan Anak Kos Bandung</h1>
     <p>
       Rekap keuangan saya sendiri selama satu semester. Awalnya dicatat di buku
       tulis tiap akhir pekan, sekarang dipindahkan ke tiga chart supaya kelihatan
       ke mana saja uangnya pergi.
     </p>
-  </div>
+  </header>
 
   <div class="angka">
-    <div><b>Rp 2,31 jt</b><span>Rata-rata pengeluaran tiap bulan</span></div>
-    <div><b>31 persen</b><span>Habis untuk makan</span></div>
-    <div><b>Minggu ke-9</b><span>Saldo paling tipis, Rp 85 ribu</span></div>
+    <div>
+      <div class="bulat b1">&#128181;</div>
+      <b>Rp 2,31 jt</b>
+      <span>Rata-rata pengeluaran tiap bulan</span>
+    </div>
+    <div>
+      <div class="bulat b2">&#127858;</div>
+      <b>31 persen</b>
+      <span>Habis untuk makan</span>
+    </div>
+    <div>
+      <div class="bulat b3">&#128201;</div>
+      <b>Minggu ke-9</b>
+      <span>Saldo paling tipis, Rp 85 ribu</span>
+    </div>
   </div>
 
   <div class="grid">
 
     <div class="kartu">
-      <div class="tab t1">Chart 1 &mdash; Bar</div>
-      <p class="ket">Pengeluaran dipecah per kategori selama satu semester.</p>
+      <div class="kepala"><span class="titik d1"></span><h3>Pengeluaran per Kategori</h3></div>
+      <p class="ket">Bar chart, uang keluar dipecah per kategori selama satu semester.</p>
       <canvas id="barChart"></canvas>
     </div>
 
     <div class="kartu">
-      <div class="tab t2">Chart 2 &mdash; Line</div>
-      <p class="ket">Sisa saldo di dompet tiap akhir minggu, dua belas minggu.</p>
+      <div class="kepala"><span class="titik d2"></span><h3>Sisa Saldo Tiap Minggu</h3></div>
+      <p class="ket">Line chart, isi dompet di tiap akhir minggu, dua belas minggu.</p>
       <canvas id="lineChart"></canvas>
     </div>
 
     <div class="kartu">
-      <div class="tab t3">Chart 3 &mdash; Pie</div>
-      <p class="ket">Dari mana uangnya datang selama semester ini.</p>
+      <div class="kepala"><span class="titik d3"></span><h3>Asal Pemasukan</h3></div>
+      <p class="ket">Pie chart, dari mana saja uangnya datang semester ini.</p>
       <canvas id="pieChart"></canvas>
     </div>
 
     <div class="kartu catatan">
-      <div class="tab t4">Yang Saya Baca dari Data Ini</div>
+      <div class="kepala"><span class="titik d4"></span><h3>Yang Saya Baca dari Data Ini</h3></div>
       <p>
         Uang kos paling besar, tapi angkanya tetap dan tidak bisa diapa-apakan.
         Yang ternyata bisa ditekan justru jajan, <b>Rp 1,62 juta</b> dalam satu
@@ -198,15 +237,17 @@
 
 <script>
   // Tampilan bawaan Chart.js disesuaikan supaya senada dengan temanya
-  Chart.defaults.font.family = "'Trebuchet MS', 'Segoe UI', Verdana, sans-serif";
+  Chart.defaults.font.family = "'Nunito', 'Segoe UI', sans-serif";
   Chart.defaults.font.size = 12;
-  Chart.defaults.color = '#6B7B80';
+  Chart.defaults.font.weight = '600';
+  Chart.defaults.color = '#6E7BA8';
 
-  const KORAL  = '#FF6B5B';
-  const TOSCA  = '#1FA09A';
-  const KUNING = '#FFB443';
-  const NILA   = '#5C6BC0';
-  const KOTAK  = '#E3EAE4';
+  const MERAH  = '#FF7A8A';
+  const HIJAU  = '#2BC48A';
+  const KUNING = '#FFC65C';
+  const UNGU   = '#9B8CFF';
+  const BIRU   = '#3B82F6';
+  const KISI   = '#EDF1FA';
 
   // ---- Tugas 1: data diganti dengan data sendiri ----
   const kategori = ['Kos', 'Makan', 'Jajan', 'Transport', 'Kuota', 'Kuliah'];
@@ -224,9 +265,10 @@
         label: 'Pengeluaran (ribu rupiah)',
         data: keluar,
         // Tugas 2: warna diganti, kategori terbesar dibedakan
-        backgroundColor: kategori.map((k, i) => i === 0 ? KORAL : 'rgba(255, 107, 91, 0.4)'),
-        borderRadius: 8,
-        borderSkipped: false
+        backgroundColor: kategori.map((k, i) => i === 0 ? MERAH : '#FFC9D1'),
+        borderRadius: 12,
+        borderSkipped: false,
+        barPercentage: 0.68
       }]
     },
     options: {
@@ -234,13 +276,13 @@
       // Tugas 3: judul chart ditambahkan
       plugins: {
         title: { display: true, text: 'Pengeluaran per Kategori, Satu Semester',
-                 color: '#263238', font: { size: 15, weight: 'bold' }, padding: { bottom: 12 } },
+                 color: '#2F3C7E', font: { size: 14, weight: '800' }, padding: { bottom: 14 } },
         legend: { display: false }
       },
       scales: {
-        y: { beginAtZero: true, grid: { color: KOTAK }, border: { display: false },
-             title: { display: true, text: 'Ribu rupiah' } },
-        x: { grid: { display: false } }
+        y: { beginAtZero: true, border: { display: false },
+             grid: { color: KISI }, title: { display: true, text: 'Ribu rupiah' } },
+        x: { border: { display: false }, grid: { display: false } }
       }
     }
   });
@@ -253,14 +295,15 @@
       datasets: [{
         label: 'Sisa saldo (ribu rupiah)',
         data: saldo,
-        borderColor: TOSCA,
+        borderColor: HIJAU,
         borderWidth: 3,
-        backgroundColor: 'rgba(31, 160, 154, 0.15)',
+        backgroundColor: 'rgba(43, 196, 138, 0.14)',
         pointBackgroundColor: '#FFFFFF',
-        pointBorderColor: TOSCA,
-        pointBorderWidth: 2,
+        pointBorderColor: HIJAU,
+        pointBorderWidth: 2.5,
         pointRadius: 4,
-        tension: 0.35,
+        pointHoverRadius: 6,
+        tension: 0.4,
         fill: true
       }]
     },
@@ -268,13 +311,13 @@
       responsive: true,
       plugins: {
         title: { display: true, text: 'Sisa Saldo Tiap Akhir Minggu',
-                 color: '#263238', font: { size: 15, weight: 'bold' }, padding: { bottom: 12 } },
+                 color: '#2F3C7E', font: { size: 14, weight: '800' }, padding: { bottom: 14 } },
         legend: { display: false }
       },
       scales: {
-        y: { beginAtZero: true, grid: { color: KOTAK }, border: { display: false },
-             title: { display: true, text: 'Ribu rupiah' } },
-        x: { grid: { display: false } }
+        y: { beginAtZero: true, border: { display: false },
+             grid: { color: KISI }, title: { display: true, text: 'Ribu rupiah' } },
+        x: { border: { display: false }, grid: { display: false } }
       }
     }
   });
@@ -286,17 +329,19 @@
       labels: ['Kiriman orang tua', 'Beasiswa', 'Hasil freelance', 'Tabungan lama'],
       datasets: [{
         data: [58, 22, 14, 6],
-        backgroundColor: [KORAL, KUNING, TOSCA, NILA],
+        backgroundColor: [MERAH, KUNING, HIJAU, UNGU],
         borderColor: '#FFFFFF',
-        borderWidth: 3
+        borderWidth: 4,
+        hoverOffset: 10
       }]
     },
     options: {
       responsive: true,
       plugins: {
         title: { display: true, text: 'Asal Pemasukan (persen)',
-                 color: '#263238', font: { size: 15, weight: 'bold' }, padding: { bottom: 12 } },
-        legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14, usePointStyle: true, pointStyle: 'circle' } }
+                 color: '#2F3C7E', font: { size: 14, weight: '800' }, padding: { bottom: 14 } },
+        legend: { position: 'bottom',
+                  labels: { boxWidth: 10, padding: 16, usePointStyle: true, pointStyle: 'circle' } }
       }
     }
   });
