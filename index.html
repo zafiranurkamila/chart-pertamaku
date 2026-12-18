@@ -478,10 +478,21 @@
       k.textBaseline = 'middle';
       c.getDatasetMeta(0).data.forEach((potong, i) => {
         const nilai = c.data.datasets[0].data[i];
-        const p = potong.getCenterPoint();
-        k.font = "800 " + (nilai < 8 ? 10 : 13) + "px 'Nunito', sans-serif";
-        k.fillStyle = nilai < 8 ? '#2F3C7E' : '#FFFFFF';
-        k.fillText(nilai.toFixed(1).replace('.', ',') + '%', p.x, p.y);
+        const teks = nilai.toFixed(1).replace('.', ',') + '%';
+        if (nilai >= 8) {
+          // potongan lebar, tulisannya muat di dalam
+          const p = potong.getCenterPoint();
+          k.font = "800 13px 'Nunito', sans-serif";
+          k.fillStyle = '#FFFFFF';
+          k.fillText(teks, p.x, p.y);
+        } else {
+          // potongan tipis, tulisannya ditaruh di luar supaya tidak berdesakan
+          const a = (potong.startAngle + potong.endAngle) / 2;
+          const j = potong.outerRadius + 16;
+          k.font = "800 11px 'Nunito', sans-serif";
+          k.fillStyle = '#2F3C7E';
+          k.fillText(teks, potong.x + Math.cos(a) * j, potong.y + Math.sin(a) * j);
+        }
       });
       k.restore();
     }
