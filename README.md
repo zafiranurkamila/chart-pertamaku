@@ -19,6 +19,7 @@ World Bank Open Data, diambil lewat World Bank Indicators API pada
 - Inflasi 2015 sampai 2024, kode indikator `FP.CPI.TOTL.ZG`
 - Struktur PDB 2024, kode indikator `NV.AGR.TOTL.ZS`, `NV.IND.TOTL.ZS`,
   dan `NV.SRV.TOTL.ZS`
+- PDB total 2024, kode indikator `NY.GDP.MKTP.CD`
 
 Seluruh angka pada halaman diambil apa adanya dari API tersebut, tanpa diubah.
 Sisa 4,30 persen pada pie chart adalah pajak dikurangi subsidi atas produk.
@@ -29,9 +30,14 @@ Sisa 4,30 persen pada pie chart adalah pajak dikurangi subsidi atas produk.
    supaya langsung terlihat posisinya
 3. Judul ditambahkan pada ketiga chart lewat `options.plugins.title`
 
-Tambahan di luar tugas wajib: bar chart dibuat mendatar dengan nilai tertulis
-di ujung batang, karena PDB per kapita Singapura jauh lebih tinggi sehingga
-batang negara lain jadi sulit dibaca kalau memakai batang tegak.
+Tambahan di luar tugas wajib:
+- Bar chart dibuat mendatar dengan nilai tertulis di ujung batang, karena PDB
+  per kapita Singapura jauh lebih tinggi sehingga batang negara lain jadi sulit
+  dibaca kalau memakai batang tegak
+- Angka dan persentase ditulis langsung di ketiga chart, jadi terbaca tanpa
+  perlu hover. Legenda pie chart memuat persentase sekaligus jumlahnya dalam
+  miliar US$, dihitung dari PDB total 2024 sebesar 1.396,3 miliar US$
+- Ilustrasi di bagian atas digambar sendiri memakai SVG
 
 ## Cara Menjalankan di Lokal
 Buka `index.html` langsung di browser, atau klik kanan di VS Code lalu pilih
